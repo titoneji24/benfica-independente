@@ -30,7 +30,7 @@ function Index() {
         <img src={heroAsset.url} alt="Estádio cheio de adeptos benfiquistas" width={851} height={315} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
         <div className="mx-auto max-w-6xl px-4 pb-20 pt-24 sm:pt-32">
-          <p className="animate-rise text-xs font-bold uppercase tracking-[0.3em] text-gold">Comunidade independente · desde sempre</p>
+          <p className="animate-rise text-xs font-bold uppercase tracking-[0.3em] text-gold">COMUNIDADE INDEPENDENTE</p>
           <h1 className="animate-rise mt-4 max-w-3xl font-display text-5xl font-extrabold uppercase leading-[0.95] sm:text-7xl">
             A nota é tua.<br /><span className="text-primary">A voz é de todos.</span>
           </h1>
