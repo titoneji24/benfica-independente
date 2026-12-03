@@ -111,3 +111,26 @@
 @utility animate-pop { animation: pop 260ms cubic-bezier(.2,.9,.3,1.3) forwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 500ms ease-out both; }
+
+/* Caderneta: cartas colecionáveis */
+:root {
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.13 88) 0%, oklch(0.7 0.14 75) 45%, oklch(0.9 0.1 92) 60%, oklch(0.62 0.13 70) 100%);
+  --gradient-moment: linear-gradient(160deg, oklch(0.3 0.08 270) 0%, oklch(0.42 0.18 25) 100%);
+}
+@utility bg-gradient-gold { background-image: var(--gradient-gold); }
+@utility bg-gradient-moment { background-image: var(--gradient-moment); }
+@utility perspective { perspective: 1200px; }
+@utility preserve-3d { transform-style: preserve-3d; }
+@utility backface-hidden { backface-visibility: hidden; }
+@utility rotate-y-180 { transform: rotateY(180deg); }
+@utility holo {
+  &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, oklch(1 0 0 / 45%) 48%, transparent 66%);
+    background-size: 250% 100%; animation: holo-sweep 2.8s ease-in-out infinite; }
+}
+@keyframes holo-sweep { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+@keyframes pack-shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-3deg) scale(1.03); } 75% { transform: rotate(3deg) scale(1.03); } }
+@keyframes card-rise { from { opacity: 0; transform: translateY(40px) scale(0.9); } to { opacity: 1; transform: none; } }
+@utility animate-pack-shake { animation: pack-shake 0.5s ease-in-out 2; }
+@utility animate-card-rise { animation: card-rise 0.5s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .holo::after { animation: none; } }

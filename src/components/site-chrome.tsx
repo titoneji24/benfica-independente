@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Home, Star, Users, User, LogOut, Shield, Facebook, Instagram, Youtube, Trophy } from "lucide-react";
+import { Home, Star, User, LogOut, Shield, Facebook, Instagram, Youtube, Trophy, Layers } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { seasonForDate } from "@/lib/ranking";
@@ -46,6 +46,7 @@ export function SiteHeader() {
           ))}
           <Link to="/player-ratings" className={linkCls} activeProps={{ className: "text-primary" }}>Jogos</Link>
           <Link to="/ranking" search={{ season: seasonForDate(new Date()), min: 1, sort: "average", direction: "desc", demo: false }} className={linkCls} activeProps={{ className: "text-primary" }}>Ranking</Link>
+          <Link to="/caderneta" className={linkCls} activeProps={{ className: "text-primary" }}>Caderneta</Link>
           <span className="cursor-default text-sm font-semibold text-muted-foreground/50" title="Em breve">Comunidade</span>
         </nav>
         <div className="flex items-center gap-2">
@@ -85,7 +86,7 @@ export function MobileNav() {
       <Link to="/" className={item} activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}><Home className="h-5 w-5" />Início</Link>
       <Link to="/player-ratings" className={item} activeProps={{ className: "text-primary" }}><Star className="h-5 w-5" />Ratings</Link>
       <Link to="/ranking" search={{ season: seasonForDate(new Date()), min: 1, sort: "average", direction: "desc", demo: false }} className={item} activeProps={{ className: "text-primary" }}><Trophy className="h-5 w-5" />Ranking</Link>
-      <span className={`${item} opacity-50`}><Users className="h-5 w-5" />Comunidade</span>
+      <Link to="/caderneta" className={item} activeProps={{ className: "text-primary" }}><Layers className="h-5 w-5" />Caderneta</Link>
       <Link to={user ? "/perfil" : "/auth"} className={item} activeProps={{ className: "text-primary" }}><User className="h-5 w-5" />{user ? "Perfil" : "Entrar"}</Link>
     </nav>
   );
