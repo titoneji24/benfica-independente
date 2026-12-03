@@ -22,6 +22,7 @@ export type Database = {
           role: Database["public"]["Enums"]["lineup_role"]
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           match_id: string
@@ -69,6 +70,7 @@ export type Database = {
           venue: string | null
           voting_open: boolean
         }
+        ComputedFields: never
         Insert: {
           benfica_goals?: number | null
           competition: string
@@ -110,6 +112,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -153,6 +156,7 @@ export type Database = {
           photo_url: string | null
           position: Database["public"]["Enums"]["player_position"]
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -180,6 +184,7 @@ export type Database = {
           id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -204,6 +209,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -245,6 +251,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -281,7 +288,7 @@ export type Database = {
         }[]
       }
       get_match_vote_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           match_id: string
           voters: number
