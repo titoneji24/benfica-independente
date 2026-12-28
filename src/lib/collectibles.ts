@@ -1,6 +1,15 @@
 export type Rarity = "base" | "momento" | "lenda";
 export type Collectible = { id: string; no: number; title: string; subtitle: string; rarity: Rarity; tag: string };
 
+export const PACK_SIZE = 5;
+export const OPEN_THRESHOLD = 0.7;
+export function tearProgress(distance: number, width: number) {
+  return width > 0 ? Math.max(0, Math.min(1, distance / width)) : 0;
+}
+export function canCollect(revealed: readonly boolean[], size = PACK_SIZE) {
+  return revealed.length === size && revealed.every(Boolean);
+}
+
 const SQUAD: [string, number, string][] = [
   ["Anatoliy Trubin", 1, "GR"], ["Lenglet", 2, "DEF"], ["Circati", 3, "DEF"], ["Enzo Barrenechea", 5, "MED"],
   ["Bah", 6, "DEF"], ["Aursnes", 8, "MED"], ["Sudakov", 10, "AV"], ["Dodi Lukebakio", 11, "AV"],
@@ -28,7 +37,7 @@ export function rarityForRoll(roll: number): Rarity {
   return "base";
 }
 
-export function drawPack(rand: () => number = Math.random, size = 3): Collectible[] {
+export function drawPack(rand: () => number = Math.random, size = PACK_SIZE): Collectible[] {
   return Array.from({ length: size }, () => {
     const pool = COLLECTION.filter((c) => c.rarity === rarityForRoll(rand()));
     return pool[Math.floor(rand() * pool.length)] ?? COLLECTION[0]!;

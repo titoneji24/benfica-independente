@@ -134,3 +134,66 @@
 @utility animate-pack-shake { animation: pack-shake 0.5s ease-in-out 2; }
 @utility animate-card-rise { animation: card-rise 0.5s cubic-bezier(.2,.8,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .holo::after { animation: none; } }
+
+/* Lightweight 2D Caderneta opening; scoped to this experience. */
+.pack-arena { position: relative; isolation: isolate; overflow: hidden; border-radius: 24px; min-height: 690px; color: var(--ink-foreground); background: var(--ink); }
+.arena-stadium,.arena-shade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; }
+.arena-shade { z-index: -1; background: linear-gradient(180deg, oklch(0.12 0.01 20 / 94%), oklch(0.2 0.07 25 / 45%) 55%, oklch(0.1 0.01 20 / 96%)); }
+.arena-heading { text-align: center; padding: 28px 16px 0; }
+.arena-heading>span { font-size: 10px; letter-spacing: .22em; color: var(--gold); }
+.arena-heading h2 { font-size: clamp(26px,4vw,40px); font-weight: 700; text-transform: uppercase; margin-top: 8px; }
+.pack-centre { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.tear-hint { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 800; letter-spacing: .2em; margin-bottom: 14px; }
+.pack-wrapper { width: 280px; position: relative; filter: drop-shadow(0 14px 34px oklch(0.55 0.22 27 / 40%)); }
+.pack-body { width: 100%; height: auto; clip-path: polygon(0 9%,100% 9%,100% 100%,0 100%); }
+.pack-strip { position: absolute; left: 0; top: 0; width: 100%; height: 9%; cursor: grab; touch-action: none; user-select: none; overflow: hidden; transform: translateX(calc(var(--tear) * 105%)) rotate(calc(var(--tear) * 8deg)); transform-origin: right center; transition: transform 300ms ease-out; border-radius: 4px; }
+.pack-strip img { position: absolute; top: 0; width: 100%; max-width: none; height: auto; pointer-events: none; }
+.pack-strip:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.is-dragging .pack-strip { transition: none; cursor: grabbing; }
+.tear-guide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; color: var(--gold); background: oklch(0.1 0 0 / 35%); }
+.tear-guide>span { width: 9px; height: 9px; border-radius: 100%; background: var(--gold); }
+.pack-help { font-size: 11px; margin: 18px 12px 0; opacity: .65; text-align: center; }
+.arena-footer { position: absolute; bottom: 22px; left: 0; width: 100%; display: flex; justify-content: center; gap: 28px; font-size: 9px; letter-spacing: .1em; opacity: .75; }
+.arena-footer b { color: var(--gold); margin-left: 4px; }
+.stage-opening .pack-strip { opacity: 0; transition: transform 300ms, opacity 400ms; }
+.stage-opening .pack-body { animation: wrapper-away 750ms ease-in forwards; }
+.stage-opening .tear-hint,.stage-opening .pack-help { opacity: 0; }
+.cards-emerging { width: 170px; position: absolute; top: 250px; left: calc(50% - 85px); animation: cards-out 850ms ease-out both; pointer-events: none; }
+@keyframes wrapper-away { to { opacity: 0; transform: translateY(100px) scale(.9); } }
+@keyframes cards-out { from { opacity: 0; transform: translateY(150px) scale(.8); } 70% { opacity: 1; } to { opacity: 0; transform: translateY(-15px); } }
+.collectible-face,.collectible-back { position: relative; width: 100%; aspect-ratio: 2/3; overflow: hidden; border-radius: 12px; color: var(--ink-foreground); background: var(--gradient-ink); border: 2px solid var(--primary); box-shadow: 0 8px 25px oklch(0.05 0 0 / 50%); }
+.collectible-face { background: linear-gradient(145deg,var(--ink) 5%,var(--primary-deep) 45%,var(--ink) 82%); }
+.card-metal-edge { position: absolute; inset: 5px; border: 2px solid var(--ink-foreground); opacity: .6; pointer-events: none; clip-path: polygon(0 7%,17% 0,83% 0,100% 7%,100% 93%,83% 100%,17% 100%,0 93%); }
+.card-face-top { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 2; display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 22px; font-weight: 800; text-shadow: 0 2px 6px var(--ink); }
+.card-player-photo { position: absolute; width: 100%; height: 75%; top: 8%; object-fit: cover; object-position: top; mask-image: linear-gradient(to bottom,transparent,black 9%,black 75%,transparent); }
+.card-face-name { position: absolute; inset: auto 12px 30px; text-align: center; background: linear-gradient(transparent,var(--ink)); padding-top: 15px; }
+.card-face-name>span { font-size: 10px; opacity: .65; }
+.card-face-name strong { display: block; font-family: var(--font-display); font-size: clamp(15px,2vw,25px); line-height: 1; text-transform: uppercase; margin: 4px 0 8px; }
+.card-face-name img { margin: 0 auto; }
+.card-symbol { position: absolute; inset: 25% 12px auto; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.card-symbol span { font-size: 11px; }
+.card-rarity { position: absolute; bottom: 6px; left: 0; width: 100%; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 8px; text-transform: uppercase; font-weight: 800; letter-spacing: .07em; color: var(--gold); background: oklch(0.1 0 0 / 85%); padding: 4px; }
+.rarity-momento { border-color: var(--gold); background: var(--gradient-moment); }
+.rarity-lenda { border-color: var(--gold); background: var(--gradient-gold); }
+.rarity-lenda .card-face-name { color: var(--ink-foreground); }
+.pavlidis-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.collectible-back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: repeating-linear-gradient(135deg,transparent 0 24px,oklch(1 0 0 / 4%) 24px 26px),linear-gradient(145deg,var(--primary-deep),var(--ink) 60%); }
+.collectible-back>span { font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: .95; text-align: center; }
+.collectible-back small { font-size: 6px; letter-spacing: .2em; color: var(--gold); }
+.fan-stack { position: relative; height: 320px; margin: 90px auto 0; width: 100%; }
+.fan-card { position: absolute; width: clamp(110px,15vw,175px); top: 0; left: 50%; transform: translateX(calc(-50% + var(--slot) * 82px)) translateY(calc(var(--slot) * var(--slot) * 12px)) rotate(calc(var(--slot) * 9deg)); transform-origin: center 90%; transition: filter 180ms; cursor: pointer; animation: fan-spread 600ms ease-out both; animation-delay: var(--delay); }
+.fan-card:hover,.fan-card:focus-visible { filter: brightness(1.18); outline: 2px solid var(--gold); outline-offset: 4px; }
+.fan-number { position: absolute; left: calc(50% - 12px); bottom: -30px; width: 24px; height: 24px; display: grid; place-items: center; background: var(--ink); border: 1px solid var(--gold); color: var(--gold); border-radius: 100%; font-size: 10px; }
+@keyframes fan-spread { from { opacity: 0; transform: translate(-50%,100px); } }
+.arena-actions { position: relative; text-align: center; padding: 8px 16px 70px; }
+.arena-actions>p { font-weight: 800; font-size: 13px; color: var(--gold); }
+.arena-actions>span { display: block; margin-top: 6px; font-size: 11px; opacity: .65; }
+.card-reveal-dialog { max-width: 390px; width: calc(100% - 32px); border-radius: 24px; max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; }
+.reveal-card-2d { width: min(250px,100%); margin: 0 auto; animation: reveal-flat 450ms ease-out; }
+@keyframes reveal-flat { from { opacity: 0; transform: scaleX(.08); } to { opacity: 1; transform: scaleX(1); } }
+.pack-collected { padding: 70px 24px; text-align: center; }
+.collected-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.collected-row>div { width: clamp(100px,13vw,150px); }
+.pack-collected>p { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 26px 0 18px; color: var(--gold); font-size: 13px; }
+@media(max-width:640px) { .pack-arena { min-height: 620px; } .pack-wrapper { width: 240px; } .arena-footer { gap: 12px; font-size: 8px; } .fan-stack { height: 270px; margin-top: 105px; } .fan-card { width: 110px; transform: translateX(calc(-50% + var(--slot) * 44px)) translateY(calc(var(--slot) * var(--slot) * 14px)) rotate(calc(var(--slot) * 10deg)); } .fan-card .collectible-back>span { font-size: 15px; } .fan-card .collectible-back>img { width: 44px; height: 44px; } .arena-heading>span { font-size: 8px; } .pack-collected { padding: 35px 12px 80px; } }
+@media(prefers-reduced-motion:reduce) { .pack-arena *, .reveal-card-2d { animation-duration: 1ms !important; transition-duration: 1ms !important; } }

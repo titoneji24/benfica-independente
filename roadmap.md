@@ -10,3 +10,8 @@
 - [x] Add privacy-safe season averages, evaluated-match totals and MOTM awards.
 - [x] Add Ranking navigation, sorting and minimum-match filtering.
 - [x] Verify rules and desktop/mobile ranking flows.
+
+# Caderneta opening
+- [ ] Replace the opening with a lightweight horizontal tear and a five-card fan.
+- [ ] Reuse uploaded artwork and existing player photos.
+- [ ] Verify reset, reveals, collection gating and touch opening.
